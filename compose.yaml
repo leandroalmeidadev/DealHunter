@@ -1,0 +1,26 @@
+services:
+  dealhunter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks:
+      - default
+      - evolution_shared
+    image: dealhunter:local
+    container_name: dealhunter_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PUBLICACAO_AUTOMATICA: "false"
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./dealhunter.db:/app/dealhunter.db
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+networks:
+  evolution_shared:
+    external: true
+    name: evolution-api_default

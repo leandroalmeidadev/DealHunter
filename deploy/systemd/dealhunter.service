@@ -1,0 +1,23 @@
+[Unit]
+Description=DealHunter - Automacao de ofertas
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/DealHunter
+ExecStart=%h/DealHunter/.venv/bin/python -m app.main
+
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

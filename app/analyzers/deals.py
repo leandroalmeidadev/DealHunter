@@ -22,23 +22,29 @@ def calcular_desconto(preco_original, preco_atual):
     ) * 100
     return round(desconto, 2)
 
-def filtrar_ofertas(produtos, desconto_minimo=10):
-    """
-    Retorna somente produtos com desconto maior ou igual ao minimo"""
-
+def filtrar_ofertas(produtos, desconto_minimo=15):
     ofertas = []
 
     for produto in produtos:
-        preco_atual = produto.get("price")
-        preco_original = produto.get("original_price")
+        if produto.get("marketplace") == "shopee":
+            try:
+                desconto = float(
+                    produto.get("discount_percentage") or 0
+                )
+            except (ValueError, TypeError):
+                desconto = 0
+        else:
+            preco_atual = produto.get("price")
+            preco_original = produto.get("original_price")
 
-        desconto = calcular_desconto(preco_original, preco_atual)
+            desconto = calcular_desconto(
+                preco_original,
+                preco_atual
+            )
 
         if desconto >= desconto_minimo:
             oferta = produto.copy()
-
             oferta["discount_percentage"] = desconto
-
             ofertas.append(oferta)
 
     ofertas.sort(

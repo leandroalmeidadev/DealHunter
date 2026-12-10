@@ -1,8 +1,12 @@
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Ambiente virtual
+# Ambientes virtuais
 .venv/
 venv/
 env/
@@ -12,11 +16,34 @@ env/
 .env.*
 !.env.example
 
-# IDE
+# IDE e editor
 .vscode/
+.idea/
+
+# Banco de dados
+*.db
+*.sqlite
+*.sqlite3
+
+# Dados operacionais
+data/*.json
+fila_publicacoes.json
+
+# Backups
+*.backup
+*.bak
 
 # Logs
 *.log
+logs/*
+!logs/.gitkeep
 
 # Sistema
 .DS_Store
+Thumbs.db
+
+# Build e distribuição
+build/
+dist/
+*.egg-info/
+app/collectors/mercadolivre.py
