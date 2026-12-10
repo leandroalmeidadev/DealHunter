@@ -6,6 +6,15 @@ DealHunter is a Python-based automation project designed to collect product offe
 
 The project combines API integration, data processing, database management, AI-powered content generation, and task scheduling into an automated workflow.
 
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00?logo=sqlalchemy&logoColor=white)
+![Groq](https://img.shields.io/badge/AI-Groq-F55036)
+![WhatsApp](https://img.shields.io/badge/WhatsApp-Integration-25D366?logo=whatsapp&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+
 ## Features
 
 - **Automated product collection:** Retrieves product offers through the Shopee Affiliate API.
@@ -33,6 +42,15 @@ flowchart TD
     H --> I[Evolution API]
     I --> J[WhatsApp Group]
 ```
+
+## Project Highlights
+
+- **API Integration:** Integration with the Shopee Affiliate API.
+- **Automation:** Scheduled collection and processing of product offers.
+- **Data Management:** Relational database operations using SQLAlchemy.
+- **AI Integration:** Automated promotional content generation.
+- **Messaging Integration:** WhatsApp publishing through the Evolution API.
+- **Deployment:** Docker-based containerized environment.
 
 ## Technology Stack
 
@@ -187,6 +205,7 @@ Build and start the application:
 ```bash
 docker compose up --build -d
 ```
+**Note:** Automatic publishing is explicitly disabled in the Docker Compose configuration, regardless of the value in `.env`. This prevents unintended WhatsApp publications during initial deployment.
 
 View application logs:
 
