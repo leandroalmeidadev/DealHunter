@@ -241,3 +241,7 @@ Future improvements may include enhanced monitoring, observability, and further 
 ---
 
 **Developed as a personal software engineering project to explore API integration, Python automation, database management, AI applications, and containerized systems.**
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
